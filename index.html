@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Разработка лёгких сайтов и меню</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">alex<span>-makeweb</span></a>
+            <nav>
+                <a href="#projects">Работы</a>
+                <a href="#services">Услуги</a>
+                <a href="#reviews">Отзывы</a>
+            </nav>
+            <a href="#contact" class="btn-small">Написать</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Первый экран (Минимализм + воздух) -->
+        <section class="hero">
+            <div class="container">
+                <span class="pill">Веб-разработка • Быстрый запуск</span>
+                <h1>Делаю аккуратные сайты и онлайн-меню, которые приносят заявки</h1>
+                <p class="subtitle">
+                    Собираю лёгкие лендинги, визитки и интерактивные меню с корзиной и мгновенной отправкой заказов в Telegram. Без лишней воды и долгих согласований — от 2 дней.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">Смотреть работы</a>
+                    <a href="#services" class="btn-ghost">Узнать цены</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Проекты -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Мои проекты</h2>
+                    <p>Живые примеры сайтов, которые можно открыть и протестировать прямо сейчас</p>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Кейс 1: Кофейня -->
+                    <article class="card">
+                        <div class="card-preview">
+                            <img src="img/coffee-preview.png" alt="Превью сайта кофейни">
+                            <span class="preview-badge">Демо-кейс • Общепит</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Утро & Зерно — Онлайн-меню кофейни</h3>
+                            <p>Адаптивный сайт с фильтрацией по категориям, корзиной, подсчётом суммы и отправкой предзаказа в Telegram-бот.</p>
+                            <div class="tags">
+                                <span>HTML/CSS</span>
+                                <span>JavaScript</span>
+                                <span>Telegram API</span>
+                            </div>
+                            <a href="https://alex-makeweb.github.io/coffee-demo/" class="card-link" target="_blank">Открыть сайт →</a>
+                        </div>
+                    </article>
+
+                    <!-- Кейс 2: Заготовка под шаурмечную -->
+                    <article class="card card-soon">
+                        <div class="card-preview preview-streetfood">
+                            <span>В разработке • Реальный клиент</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Сайт-меню для точки быстрого питания</h3>
+                            <p>Интерактивное меню с выбором позиций, комментариями к заказу и быстрым оформлением с телефона без очереди.</p>
+                            <div class="tags">
+                                <span>Адаптив</span>
+                                <span>Корзина</span>
+                                <span>Заявки в ТГ</span>
+                            </div>
+                            <span class="card-status">Скоро появится ссылка</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Услуги и цены -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Форматы и стоимость</h2>
+                    <p>Фиксированная цена без скрытых доплат за каждый чих</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="price-card">
+                        <span class="price-tag">От 2 500 ₽</span>
+                        <h3>Сайт-меню / Визитка</h3>
+                        <p>Идеально для кофеен, пекарен, мастеров и небольших услуг. Прайс, фото, контакты и кнопка связи.</p>
+                        <ul>
+                            <li>Адаптация под телефоны</li>
+                            <li>Удобная навигация</li>
+                            <li>Срок: 1–2 дня</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card featured">
+                        <span class="price-tag">От 5 000 ₽</span>
+                        <h3>Сайт с корзиной и ботом</h3>
+                        <p>Полноценный приём предзаказов или заявок с расчётом стоимости и отправкой прямо вам в Telegram.</p>
+                        <ul>
+                            <li>Фильтры и интерактив</li>
+                            <li>Настройка Telegram-бота</li>
+                            <li>Срок: 2–4 дня</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card">
+                        <span class="price-tag">1 000 ₽ / мес</span>
+                        <h3>Поддержка и правки</h3>
+                        <p>Оперативно обновлю цены, добавлю новые фото блюд, акцию или поменяю график работы по сообщению.</p>
+                        <ul>
+                            <li>Правки в день обращения</li>
+                            <li>Контроль работы сайта</li>
+                            <li>Помощь с хостингом</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Отзывы (заготовка под первый отзыв) -->
+        <section id="reviews" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Отзывы клиентов</h2>
+                </div>
+                <div class="review-placeholder">
+                    <p>Здесь скоро появится первый реальный отзыв от владельца шаурмечной. Пока вы можете протестировать готовый демо-сайт выше или заказать разработку по стартовой цене.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал и контакты -->
+    <footer id="contact">
+        <div class="container footer-inner">
+            <div>
+                <h2>Обсудим ваш проект?</h2>
+                <p>Напишите в Telegram — расскажите о задаче, и я предложу решение за 15 минут.</p>
+            </div>
+            <a href="https://t.me/Kirbyy322" class="btn-primary" target="_blank">Написать в Telegram</a>
+        </div>
+    </footer>
+
+</body>
+</html>
