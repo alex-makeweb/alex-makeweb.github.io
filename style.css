@@ -492,7 +492,7 @@ footer p {
 }
 /* Отступ сверху при прокрутке к секциям по ссылкам-якорям */
 section[id] {
-    scroll-margin-top: 84px;
+    scroll-margin-top: 70px;
 }
 
 @media (max-width: 640px) {
