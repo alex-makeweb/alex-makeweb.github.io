@@ -1,4 +1,4 @@
-const WEB3FORMS_KEY = '45b4cfb2-f7be-4a87-8afa-dcf8015d9a3d';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyf2YuxEGe0u4X3JDrOWjYH243cQU8sMQYLMVDsE9sDJQnP3O0N0omyJ2BbLPNtEyjIYQ/exec';
 
 // Выбор одного формата сайта
 document.querySelectorAll('#site-type-chips .chip').forEach(function(btn) {
@@ -17,15 +17,16 @@ document.querySelectorAll('#features-chips .chip').forEach(function(btn) {
     });
 });
 
-// Отправка анкеты через Web3Forms
+// Отправка анкеты в Google Таблицу
 document.getElementById('brief-form').addEventListener('submit', async function(e) {
     e.preventDefault();
 
+    const submitBtn = this.querySelector('button[type="submit"]');
     const typeEl = document.querySelector('#site-type-chips .chip.active');
     const siteType = typeEl ? typeEl.dataset.val : 'Не указан';
     const niche = document.getElementById('brief-niche').value.trim();
     const notes = document.getElementById('brief-notes').value.trim() || 'Без особых пожеланий';
-    const name = document.getElementById('brief-name').value.trim();
+    const name = document.getElementById('brief-name').value.trim() || 'Не указано';
     const contact = document.getElementById('brief-contact').value.trim();
 
     if (!niche || !contact) {
@@ -39,37 +40,30 @@ document.getElementById('brief-form').addEventListener('submit', async function(
     });
     const featuresText = selectedFeatures.length > 0 ? selectedFeatures.join(', ') : 'Базовый набор';
 
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем...';
+
     const payload = {
-        access_key: WEB3FORMS_KEY,
-        subject: 'Новая анкета на сайт от ' + (name || contact),
-        Формат_сайта: siteType,
-        Ниша_бизнеса: niche,
-        Функции: featuresText,
-        Пожелания: notes,
-        Имя: name || 'Не указано',
-        Контакт: contact
+        siteType: siteType,
+        niche: niche,
+        features: featuresText,
+        notes: notes,
+        name: name,
+        contact: contact
     };
 
-    const submitUrl = 'https://api.' + '://web3forms.com';
-
     try {
-        const res = await fetch(submitUrl, {
+        await fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
+            mode: 'no-cors',
             body: JSON.stringify(payload)
         });
-        const data = await res.json();
-
-        if (data.success) {
-            alert('Анкета отправлена! Я изучу задачу и скоро напишу вам.');
-            document.getElementById('brief-form').reset();
-        } else {
-            alert('Ошибка отправки: ' + data.message);
-        }
+        alert('Анкета отправлена! Я изучу задачу и скоро напишу вам.');
+        document.getElementById('brief-form').reset();
     } catch (err) {
         alert('Ошибка сети. Напишите, пожалуйста, напрямую в Telegram @Kirbyy322.');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Отправить анкету';
     }
 });
