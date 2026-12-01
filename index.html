@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Веб-разработка и цифровые решения под ключ</title>
+    <title>Саша — Веб-разработка и цифровые решения под ключ</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -63,6 +63,7 @@
                         </div>
                     </article>
 
+                    <!-- Кейс 2: Квиз-лендинг натяжных потолков -->
                     <article class="card">
                         <div class="card-preview">
                             <img src="img/ceiling-preview.png" alt="Превью квиз-лендинга натяжных потолков">
@@ -105,7 +106,7 @@
 
                     <div class="price-card featured">
                         <span class="price-tag">От 5 000 ₽</span>
-                        <h3>Квиз-лендинг или сайт с корзиной</h3>
+                        <h3>Сайт с корзиной и ботом</h3>
                         <p>Интерактивный каталог, меню или калькулятор услуг с автоматической отправкой заявок прямо вам в Telegram.</p>
                         <ul>
                             <li>Фильтры, корзина и расчёт цены</li>
@@ -128,6 +129,62 @@
             </div>
         </section>
 
+        <!-- Секция: Анкета для заказа сайта (Бриф) -->
+        <section id="brief" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Заполнить анкету на разработку</h2>
+                    <p>Ответьте на 5 коротких вопросов — я изучу задачу и напишу вам с точным расчётом цены и сроков</p>
+                </div>
+
+                <form id="brief-form" class="brief-box">
+                    <div class="brief-group">
+                        <label>1. Какой формат сайта вам нужен?</label>
+                        <div class="chip-grid" id="site-type-chips">
+                            <button type="button" class="chip active" data-val="Лендинг / Визитка">Лендинг / Визитка</button>
+                            <button type="button" class="chip" data-val="Квиз-калькулятор">Квиз-калькулятор</button>
+                            <button type="button" class="chip" data-val="Онлайн-меню / Каталог">Онлайн-меню / Каталог</button>
+                            <button type="button" class="chip" data-val="Правки / Telegram-бот">Правки / Telegram-бот</button>
+                        </div>
+                    </div>
+
+                    <div class="brief-group">
+                        <label for="brief-niche">2. Чем занимается ваш бизнес? (ниша и город)</label>
+                        <input type="text" id="brief-niche" class="brief-input" placeholder="Например: клининг в Хабаровске, кофейня, ремонт квартир">
+                    </div>
+
+                    <div class="brief-group">
+                        <label>3. Какие функции понадобятся?</label>
+                        <div class="chip-grid multi" id="features-chips">
+                            <button type="button" class="chip" data-val="Отправка заявок в Telegram">Заявки в Telegram</button>
+                            <button type="button" class="chip" data-val="Калькулятор расчёта цены">Расчёт стоимости</button>
+                            <button type="button" class="chip" data-val="Корзина товаров">Корзина товаров</button>
+                            <button type="button" class="chip" data-val="Помощь с текстами и фото">Нужны тексты/фото</button>
+                        </div>
+                    </div>
+
+                    <div class="brief-group">
+                        <label for="brief-notes">4. Пожелания по стилю, цветам или примеры сайтов</label>
+                        <textarea id="brief-notes" class="brief-input" rows="3" placeholder="Если есть ссылки на сайты, которые нравятся, или особые пожелания — напишите здесь"></textarea>
+                    </div>
+
+                    <div class="brief-row">
+                        <div class="brief-group">
+                            <label for="brief-name">Ваше имя</label>
+                            <input type="text" id="brief-name" class="brief-input" placeholder="Как к вам обращаться">
+                        </div>
+                        <div class="brief-group">
+                            <label for="brief-contact">Telegram или телефон для связи</label>
+                            <input type="text" id="brief-contact" class="brief-input" placeholder="@username или +7...">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width">Отправить анкету</button>
+                </form>
+            </div>
+        </section>
+
+
         <!-- Секция: Отзывы -->
         <section id="reviews" class="section">
             <div class="container">
@@ -148,9 +205,9 @@
                 <h2>Есть задача по сайту или боту?</h2>
                 <p>Напишите в Telegram — обсудим детали, и я предложу оптимальный вариант по цене и срокам.</p>
             </div>
-            <a href="https://t.me/alex_makeweb" class="btn-primary" target="_blank">Написать в Telegram</a>
+            <a href="https://t.me" class="btn-primary" target="_blank">Написать в Telegram</a>
         </div>
     </footer>
-
+    <script src="brief.js"></script>
 </body>
 </html>
