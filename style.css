@@ -490,6 +490,10 @@ footer p {
     border: none;
     cursor: pointer;
 }
+/* Отступ сверху при прокрутке к секциям по ссылкам-якорям */
+section[id] {
+    scroll-margin-top: 84px;
+}
 
 @media (max-width: 640px) {
     .brief-box {
