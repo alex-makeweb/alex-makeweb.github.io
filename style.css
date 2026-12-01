@@ -412,3 +412,91 @@ footer p {
         text-align: center;
     }
 }
+/* Анкета-бриф в портфолио */
+.brief-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 14px 35px rgba(124, 101, 184, 0.06);
+}
+
+.brief-group {
+    margin-bottom: 22px;
+}
+
+.brief-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    background: var(--bg-main);
+    border: 1px solid var(--border-soft);
+    color: var(--text-muted);
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chip:hover {
+    background: var(--bg-soft);
+}
+
+.chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.brief-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+.brief-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #ffffff;
+}
+
+.brief-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.full-width {
+    width: 100%;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .brief-box {
+        padding: 22px 18px;
+    }
+    .brief-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
