@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Веб-разработка и цифровые решения под ключ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,13 +29,27 @@
         <section class="hero">
             <div class="container">
                 <span class="pill">Веб-мастер широкого профиля • Запуск от 2 дней</span>
-                <h1>Делаю сайты, каталоги и Telegram-ботов под задачи вашего бизнеса</h1>
+                <h1>Делаю <span class="gradient-text">сайты, каталоги и Telegram-ботов</span> под задачи вашего бизнеса</h1>
                 <p class="subtitle">
                     Закрываю цифровые задачи без лишней бюрократии: от лендинга для услуг и интерактивной витрины товаров до настройки ботов для приёма заявок и быстрых правок готовых страниц.
                 </p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn-primary">Смотреть работы</a>
                     <a href="#brief" class="btn-ghost">Заполнить анкету</a>
+                </div>
+                <div class="hero-perks">
+                    <div class="perk-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Без предоплаты за макет</span>
+                    </div>
+                    <div class="perk-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Адаптив под мобильные</span>
+                    </div>
+                    <div class="perk-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Чистый код без тормозов</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -95,7 +112,7 @@
                                 <span>JavaScript</span>
                                 <span>3D & Анимации</span>
                             </div>
-                            <a href="https://alex-makeweb.github.io/lavender-grill/" class="card-link" target="_blank">Открыть сайт →</a>
+                            <a href="https://github.io" class="card-link" target="_blank">Открыть сайт →</a>
                         </div>
                     </article>
 
@@ -210,24 +227,84 @@
             <div class="container">
                 <div class="section-head">
                     <h2>Отзывы клиентов</h2>
+                    <p>Мнения тех, для кого я уже делал сайты и ботов</p>
                 </div>
-                <div class="review-placeholder">
-                    <p>Здесь скоро появятся отзывы первых заказчиков. Вы можете протестировать готовый демо-проект выше или написать мне для обсуждения вашей задачи по стартовой цене.</p>
+
+                <div class="reviews-toolbar">
+                    <button type="button" id="open-review-form" class="btn-review">Оставить отзыв</button>
+                    <span id="reviews-count" class="reviews-count"></span>
                 </div>
+
+                <div id="reviews-list" class="reviews-grid grid-2"></div>
+
+                <div id="reviews-empty" class="review-empty">
+                    <p>Отзывов пока нет — станьте первым, кто оставит впечатление о работе!</p>
+                </div>
+
+                <!-- Форма добавления отзыва (скрыта по умолчанию) -->
+                <div id="review-form-wrap" class="review-form-wrap" style="display: none;">
+                    <form id="review-form" class="brief-box">
+                    <div class="brief-row">
+                        <div class="brief-group">
+                            <label for="review-name">Ваше имя</label>
+                            <input type="text" id="review-name" class="brief-input" placeholder="Как к вам обращаться" required>
+                        </div>
+                        <div class="brief-group">
+                            <label for="review-project">Какой проект заказывали?</label>
+                            <input type="text" id="review-project" class="brief-input" placeholder="Например: лендинг (необязательно)">
+                        </div>
+                    </div>
+                        <div class="brief-group">
+                            <label for="review-url">Ссылка на ваш сайт / проект</label>
+                            <input type="url" id="review-url" class="brief-input" placeholder="https://example.ru (необязательно)">
+                        </div>
+                        <div class="brief-group">
+                            <label>Ваша оценка</label>
+                            <div class="star-rating" id="star-rating" role="radiogroup" aria-label="Оценка от 1 до 5">
+                                <button type="button" class="star" data-val="1" aria-label="1 звезда">★</button>
+                                <button type="button" class="star" data-val="2" aria-label="2 звезды">★</button>
+                                <button type="button" class="star" data-val="3" aria-label="3 звезды">★</button>
+                                <button type="button" class="star" data-val="4" aria-label="4 звезды">★</button>
+                                <button type="button" class="star" data-val="5" aria-label="5 звёзд">★</button>
+                            </div>
+                            <input type="hidden" id="review-rating" value="0">
+                        </div>
+                        <div class="brief-group">
+                            <label for="review-text">Текст отзыва</label>
+                            <textarea id="review-text" class="brief-input" rows="4" placeholder="Расскажите, что вам понравилось…" required></textarea>
+                        </div>
+                        <div class="brief-row">
+                            <button type="button" id="cancel-review" class="btn-ghost">Отмена</button>
+                            <button type="submit" class="btn-primary full-width">Отправить отзыв</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="review-toast" class="review-toast" role="alert" aria-live="polite"></div>
             </div>
         </section>
+
+
     </main>
 
     <!-- Подвал и контакты -->
     <footer id="contact">
-        <div class="container footer-inner">
-            <div>
-                <h2>Есть задача по сайту или боту?</h2>
-                <p>Напишите в Telegram — обсудим детали, и я предложу оптимальный вариант по цене и срокам.</p>
+        <div class="container">
+            <div class="footer-card">
+                <div>
+                    <h2>Есть задача по сайту или боту?</h2>
+                    <p>Напишите в Telegram — обсудим детали, и я предложу оптимальный вариант по цене и срокам.</p>
+                </div>
+                <a href="https://t.me" class="btn-primary" target="_blank">Написать в Telegram</a>
             </div>
-            <a href="https://t.me" class="btn-primary" target="_blank">Написать в Telegram</a>
+            <div class="footer-bottom">
+                <span>© alex-makeweb • Цифровые решения под ключ</span>
+                <span>Разработка сайтов и Telegram-ботов</span>
+            </div>
         </div>
     </footer>
     <script src="brief.js"></script>
+    <script src="reviews.js"></script>
 </body>
+
 </html>
